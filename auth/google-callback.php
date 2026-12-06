@@ -10,7 +10,7 @@ if (empty($_GET['state']) || empty($_SESSION['oauth_state']) ||
 unset($_SESSION['oauth_state']);
 
 if (empty($_GET['code'])) {
-    header('Location: ' . BASE_URL . '/index.php?error=oauth');
+    header('Location: ' . BASE_URL . '/auth/login.php?error=oauth');
     exit;
 }
 
@@ -125,8 +125,8 @@ try {
     exit;
 
 } catch (Throwable $e) {
-   error_log('Google OAuth error: ' . $e->getMessage());
-    header('Location: ' . BASE_URL . '/login.php?error=oauth');
+    error_log('Google OAuth error: ' . $e->getMessage());
+    header('Location: ' . BASE_URL . '/auth/login.php?error=oauth');
     exit;
 }
 

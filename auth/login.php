@@ -3,7 +3,7 @@
 
 session_start();
 
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 
 $error = '';
 
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_username'] = $user['user_username'];
                 $_SESSION['user_role'] = $user['user_role'];
 
-                header('Location: ../admin/index.php');
+                header('Location: /IT34A-1/app/admin/index.php');
                 exit;
 
             } else {
@@ -107,6 +107,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">
             SIGN IN
         </button>
+
+        <a href="/IT34A-1/auth/google-redirect.php"
+   style="
+       display: inline-block;
+       background-color: #4285F4;
+       color: white;
+       padding: 10px 20px;
+       text-decoration: none;
+       border-radius: 5px;
+       font-weight: bold;
+   ">
+    Sign in with Google
+</a>
 
     </form>
 
